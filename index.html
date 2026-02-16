@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Epic Games v. Apple</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Warm Neutrals & Calm Harmony -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAF9;
+            color: #1C1917;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Application Structure Plan: 
+         1. Student Instructions: A new instructional header to orient the student.
+         2. Hero Section: Sets the stage with the "Project Liberty" incident.
+         3. Economics: Visualization of the 30% commission.
+         4. Legal Arguments: Tabbed interface for Plaintiff vs Defendant.
+         5. Discovery Locker: Interactive grid for evidence.
+         6. The Verdict: Revealable section to finalize the lesson.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased selection:bg-stone-200 selection:text-stone-900">
+
+    <!-- Navigation / Header -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">⚖️</span>
+                <span class="font-bold text-lg tracking-tight text-stone-800 uppercase italic">Classroom Mission</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                <a href="#economics" class="hover:text-stone-900 transition">Economics</a>
+                <a href="#arguments" class="hover:text-stone-900 transition">Arguments</a>
+                <a href="#discovery" class="hover:text-stone-900 transition">Discovery</a>
+                <a href="#verdict" class="hover:text-stone-900 transition">Verdict</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- STUDENT INSTRUCTIONS PANEL -->
+        <section class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl shadow-sm">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl">📝</span>
+                </div>
+                <div class="ml-4">
+                    <h2 class="text-lg font-bold text-blue-900 mb-2">Student Instructions: Your Digital Investigation</h2>
+                    <ul class="text-blue-800 text-sm space-y-2 list-disc ml-4">
+                        <li><strong>Analyze the Numbers:</strong> Scroll to the Economics section to understand why Epic launched "Project Liberty."</li>
+                        <li><strong>Compare Perspectives:</strong> Use the tabs in the Battle Lines section to see how both sides interpret the same law.</li>
+                        <li><strong>Examine Evidence:</strong> Open all 4 evidence lockers in Discovery. Look for the "smoking gun" in the internal emails.</li>
+                        <li><strong>Form an Opinion:</strong> Based on what you find, decide who should win before clicking "Reveal Court Ruling."</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="text-center space-y-6 animate-fade-in">
+            <div class="inline-block px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-semibold uppercase tracking-wide">
+                Case Study: 20-5640
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
+                Epic Games v. Apple
+            </h1>
+            <p class="text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed italic">
+                "The Walled Garden vs. The Freedom Fighter"
+            </p>
+        </section>
+
+        <!-- Section 1: The Economics -->
+        <section id="economics" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">1. The Economics of the Dispute</h2>
+                <p class="text-stone-600">
+                    Why did Epic risk being banned? Look at the 30% commission Apple takes. By bypassing this, Epic could lower prices and still make more profit.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="flex flex-col items-center">
+                    <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wider mb-4">The "Apple Tax" Split</h3>
+                    <div class="chart-container">
+                        <canvas id="commissionChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wider mb-4">Price Difference (1,000 V-Bucks)</h3>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Arguments -->
+        <section id="arguments" class="space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">2. The Legal Battle Lines (Pleadings)</h2>
+                <p class="text-stone-600">
+                    How do the lawyers frame the story? Click the tabs below to compare the two main legal strategies.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="flex border-b border-stone-200">
+                    <button onclick="switchTab('epic')" id="tab-epic" class="flex-1 py-4 text-center font-semibold text-stone-600 hover:bg-stone-50 hover:text-stone-900 transition active-tab bg-stone-50 text-purple-700 border-b-2 border-purple-700">
+                        🏛️ Epic: "Open the Garden"
+                    </button>
+                    <button onclick="switchTab('apple')" id="tab-apple" class="flex-1 py-4 text-center font-semibold text-stone-600 hover:bg-stone-50 hover:text-stone-900 transition border-b-2 border-transparent">
+                        🍎 Apple: "Safety & Contracts"
+                    </button>
+                </div>
+
+                <div class="p-6 md:p-8 min-h-[250px]">
+                    <div id="content-epic" class="space-y-4 fade-in">
+                        <h3 class="text-lg font-bold text-stone-800">Antitrust Violation</h3>
+                        <p class="text-stone-600">Epic argues Apple uses its "Walled Garden" to block competition and force high prices. They want the court to force Apple to allow third-party App Stores on iPhone.</p>
+                    </div>
+
+                    <div id="content-apple" class="hidden space-y-4 fade-in">
+                        <h3 class="text-lg font-bold text-stone-800">Breach of Contract</h3>
+                        <p class="text-stone-600">Apple argues Epic signed a contract and then "secretly" broke it. They claim their closed system is what keeps users safe from viruses and fraud.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Discovery -->
+        <section id="discovery">
+            <div class="mb-6 text-center">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">3. The Discovery Locker</h2>
+                <p class="text-stone-600 max-w-xl mx-auto">
+                    During Discovery, both sides are forced to share private documents. Click the items below to see what the lawyers found.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="revealEvidence('ev1')" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 p-4 rounded-xl text-left transition group h-full flex flex-col">
+                    <span class="text-3xl mb-3">📧</span>
+                    <h3 class="font-bold text-stone-800 mb-1">Steve Jobs Email</h3>
+                    <div class="mt-auto pt-4 text-amber-600 text-xs font-bold uppercase tracking-widest">Unseal →</div>
+                </button>
+
+                <button onclick="revealEvidence('ev2')" class="bg-stone-50 hover:bg-stone-100 border border-stone-200 p-4 rounded-xl text-left transition group h-full flex flex-col">
+                    <span class="text-3xl mb-3">🗣️</span>
+                    <h3 class="font-bold text-stone-800 mb-1">CEO Deposition</h3>
+                    <div class="mt-auto pt-4 text-stone-600 text-xs font-bold uppercase tracking-widest">Unseal →</div>
+                </button>
+
+                <button onclick="revealEvidence('ev3')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-4 rounded-xl text-left transition group h-full flex flex-col">
+                    <span class="text-3xl mb-3">📁</span>
+                    <h3 class="font-bold text-stone-800 mb-1">Internal Strategy</h3>
+                    <div class="mt-auto pt-4 text-purple-600 text-xs font-bold uppercase tracking-widest">Unseal →</div>
+                </button>
+
+                <button onclick="revealEvidence('ev4')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-4 rounded-xl text-left transition group h-full flex flex-col">
+                    <span class="text-3xl mb-3">🚫</span>
+                    <h3 class="font-bold text-stone-800 mb-1">The "Scare" Rules</h3>
+                    <div class="mt-auto pt-4 text-blue-600 text-xs font-bold uppercase tracking-widest">Unseal →</div>
+                </button>
+            </div>
+
+            <div id="evidence-display" class="mt-6 hidden bg-white border border-stone-300 rounded-lg p-6 shadow-md animate-fade-in relative">
+                <button onclick="closeEvidence()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-800 font-bold">✕</button>
+                <div id="evidence-content"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Verdict -->
+        <section id="verdict" class="bg-stone-900 text-stone-200 rounded-2xl p-8 text-center border-4 border-double border-stone-700">
+            <div id="verdict-concealed">
+                <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-widest">Court Is In Session</h2>
+                <p class="text-stone-400 mb-8 max-w-xl mx-auto">
+                    Based on the evidence you found in Discovery, who do you think won? Did Apple prove security is more important than open competition? Did Epic prove Apple is a monopolist?
+                </p>
+                <button onclick="revealVerdict()" class="px-8 py-4 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-500 transition shadow-lg transform hover:-translate-y-1">
+                    See the Final Verdict
+                </button>
+            </div>
+
+            <div id="verdict-revealed" class="hidden text-left animate-fade-in space-y-6">
+                <h2 class="text-2xl font-bold text-white border-b border-stone-700 pb-2">The 2021 Decision</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-stone-800 p-5 rounded-lg border-l-4 border-green-500">
+                        <h3 class="font-bold text-white mb-2">The "Apple" Win</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">The Judge ruled Apple is <strong>NOT a monopoly</strong>. They are simply a successful company protecting their platform. Epic was ordered to pay Apple millions for breaking their contract.</p>
+                    </div>
+                    <div class="bg-stone-800 p-5 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-white mb-2">The "Epic" Win</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">Apple lost on one major point: <strong>Anti-Steering</strong>. The court forced Apple to let developers tell users about cheaper payment options outside the App Store.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-50 border-t border-stone-200 py-8 text-center">
+        <p class="text-stone-400 text-xs uppercase tracking-widest font-bold">End of Classroom Mission</p>
+    </footer>
+
+    <script>
+        const evidenceData = {
+            'ev1': {
+                title: 'Exhibit A: The "Lock-in" Email',
+                body: '<p class="italic mb-3">"Tie all of our products together, so we further lock customers into our ecosystem." - Steve Jobs (2010)</p><p class="text-sm"><strong>Takeaway:</strong> Epic argued this proved Apple wanted to trap users from the very beginning.</p>'
+            },
+            'ev2': {
+                title: 'Exhibit B: Tim Cook Deposition',
+                body: '<p class="mb-3">Lawyers asked why Apple allows "web apps" but bans other App Stores. Cook struggled to explain the safety difference.</p><p class="text-sm"><strong>Takeaway:</strong> Discovery exposed that Apple\'s "security" argument was inconsistent.</p>'
+            },
+            'ev3': {
+                title: 'Exhibit C: Epic Strategy Docs',
+                body: '<p class="mb-3">Discovery showed Epic had the lawsuit and marketing video ready weeks before they broke the rules.</p><p class="text-sm"><strong>Takeaway:</strong> This proved Epic wasn\'t a victim; they were a calculated aggressor starting a fight.</p>'
+            },
+            'ev4': {
+                title: 'Exhibit D: Guideline 3.1.1',
+                body: '<p class="mb-3">Apple\'s internal rules prevented developers from even mentioning cheaper prices on their websites.</p><p class="text-sm"><strong>Takeaway:</strong> This was the "Anti-Steering" rule that the Judge eventually ruled was illegal.</p>'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx1 = document.getElementById('commissionChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Dev Revenue', 'Apple Tax (30%)'],
+                    datasets: [{ data: [70, 30], backgroundColor: ['#d6d3d1', '#57534e'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            const ctx2 = document.getElementById('priceChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['App Store', 'Epic Direct'],
+                    datasets: [{ label: 'Price ($)', data: [9.99, 7.99], backgroundColor: ['#57534e', '#7e22ce'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+            });
+        });
+
+        function switchTab(side) {
+            document.getElementById('tab-epic').className = "flex-1 py-4 text-center font-semibold text-stone-600 border-b-2 border-transparent";
+            document.getElementById('tab-apple').className = "flex-1 py-4 text-center font-semibold text-stone-600 border-b-2 border-transparent";
+            document.getElementById('content-epic').classList.add('hidden');
+            document.getElementById('content-apple').classList.add('hidden');
+
+            if (side === 'epic') {
+                document.getElementById('tab-epic').className = "flex-1 py-4 text-center font-semibold bg-stone-50 text-purple-700 border-b-2 border-purple-700";
+                document.getElementById('content-epic').classList.remove('hidden');
+            } else {
+                document.getElementById('tab-apple').className = "flex-1 py-4 text-center font-semibold bg-stone-50 text-stone-800 border-b-2 border-stone-800";
+                document.getElementById('content-apple').classList.remove('hidden');
+            }
+        }
+
+        function revealEvidence(key) {
+            const display = document.getElementById('evidence-display');
+            const data = evidenceData[key];
+            document.getElementById('evidence-content').innerHTML = `
+                <h3 class="text-xl font-bold text-stone-800 mb-2">${data.title}</h3>
+                <div class="text-stone-700">${data.body}</div>
+            `;
+            display.classList.remove('hidden');
+            display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeEvidence() { document.getElementById('evidence-display').classList.add('hidden'); }
+        function revealVerdict() { document.getElementById('verdict-concealed').classList.add('hidden'); document.getElementById('verdict-revealed').classList.remove('hidden'); }
+    </script>
+</body>
+</html>
